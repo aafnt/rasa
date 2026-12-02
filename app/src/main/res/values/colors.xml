@@ -1,0 +1,5 @@
+<resources>
+    <color name="rasa_bg_light">#FAF8FF</color>
+    <color name="rasa_bg_dark">#10142A</color>
+    <color name="rasa_icon_bg">#FDF7EA</color>
+</resources>

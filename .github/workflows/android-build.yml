@@ -32,8 +32,14 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      # SDK روی ران‌کننده‌های GitHub از قبل نصب است؛ فقط لایسنس‌ها را می‌پذیریم
+      # (اکشن setup-android با sdkmanager جدید خطای «Failed to find package tools» می‌داد).
+      - name: Accept Android SDK licenses
+        run: |
+          export ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          SDKM="$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -n1)"
+          yes | "$SDKM" --licenses > /dev/null || true
 
       - name: Setup Gradle (with caching)
         uses: gradle/actions/setup-gradle@v4

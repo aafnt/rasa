@@ -1,5 +1,6 @@
 package com.rasa.app.feature.settings
 
+import com.rasa.app.core.common.CollectMessages
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -21,7 +22,6 @@ import com.rasa.app.core.design.SwitchRow
 import com.rasa.app.core.design.ChoiceChips
 import com.rasa.app.data.AppContainer
 import com.rasa.app.data.ThemeMode
-import com.rasa.app.feature.common.CollectMessages
 import com.rasa.app.feature.common.LocalSnackbar
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

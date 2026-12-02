@@ -1,5 +1,6 @@
 package com.rasa.app.feature.journal
 
+import com.rasa.app.core.common.CollectMessages
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -23,7 +24,6 @@ import com.rasa.app.core.common.rasaViewModel
 import com.rasa.app.core.database.entity.Cause
 import com.rasa.app.core.design.*
 import com.rasa.app.data.AppContainer
-import com.rasa.app.feature.common.CollectMessages
 import com.rasa.app.feature.common.LocalSnackbar
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

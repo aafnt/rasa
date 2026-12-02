@@ -1,5 +1,6 @@
 package com.rasa.app.feature.dashboard
 
+import com.rasa.app.core.common.CollectMessages
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -58,7 +59,7 @@ data class DashboardState(
 ) {
     val period: TrackingPeriod? get() = ctx?.period
     val dayNumber: Int get() = period?.let { (today - it.startDate + 1).toInt() } ?: 0
-    val notStarted: Boolean get() = period != null && today < period.startDate
+    val notStarted: Boolean get() = period?.let { today < it.startDate } ?: false
     val daysLeft: Int get() = period?.let { (it.endDate - today).toInt().coerceAtLeast(0) } ?: 0
     val progress: Float get() = period?.let {
         ((today - it.startDate + 1).toFloat() / it.durationDays).coerceIn(0f, 1f)
